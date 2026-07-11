@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AI Guitar Coach</string>
+    <string name="title_activity_main">AI Guitar Coach</string>
+    <string name="package_name">com.axoncore.guitarcoach</string>
+    <string name="custom_url_scheme">com.axoncore.guitarcoach</string>
+</resources>

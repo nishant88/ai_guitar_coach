@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Skill Assessment - Technical Dark</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#001f24",
+                      "secondary-container": "#00e3fd",
+                      "tertiary-fixed": "#ffdcc6",
+                      "primary-fixed-dim": "#acc7ff",
+                      "surface-container-highest": "#32353c",
+                      "on-secondary": "#00363d",
+                      "tertiary-fixed-dim": "#ffb784",
+                      "on-secondary-container": "#00616d",
+                      "background": "#10131a",
+                      "on-primary": "#002f67",
+                      "error": "#ffb4ab",
+                      "inverse-surface": "#e0e2ec",
+                      "on-surface-variant": "#c1c6d6",
+                      "tertiary-container": "#df7306",
+                      "on-tertiary-container": "#451f00",
+                      "surface-container": "#1d2027",
+                      "secondary": "#bdf4ff",
+                      "on-tertiary-fixed": "#301400",
+                      "surface-container-low": "#181c23",
+                      "on-background": "#e0e2ec",
+                      "surface-container-lowest": "#0b0e15",
+                      "on-error": "#690005",
+                      "inverse-on-surface": "#2d3038",
+                      "primary-container": "#468fff",
+                      "on-tertiary-fixed-variant": "#713700",
+                      "surface-dim": "#10131a",
+                      "surface": "#10131a",
+                      "error-container": "#93000a",
+                      "secondary-fixed": "#9cf0ff",
+                      "outline": "#8b919f",
+                      "primary": "#acc7ff",
+                      "on-primary-fixed": "#001a40",
+                      "surface-variant": "#32353c",
+                      "on-error-container": "#ffdad6",
+                      "outline-variant": "#414754",
+                      "tertiary": "#ffb784",
+                      "on-primary-container": "#00285a",
+                      "surface-container-high": "#272a31",
+                      "on-surface": "#e0e2ec",
+                      "secondary-fixed-dim": "#00daf3",
+                      "surface-bright": "#363941",
+                      "on-primary-fixed-variant": "#004591",
+                      "inverse-primary": "#005cbd",
+                      "on-tertiary": "#502500",
+                      "on-secondary-fixed-variant": "#004f58",
+                      "primary-fixed": "#d7e2ff",
+                      "surface-tint": "#acc7ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "container-max": "1440px",
+                      "unit": "4px",
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "mono-data": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "mono-data": ["13px", {"lineHeight": "16px", "letterSpacing": "0", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .clinical-flicker {
+            animation: flicker 4s infinite;
+        }
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+            52% { opacity: 1; }
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(61, 139, 255, 0.05) 50%);
+            background-size: 100% 4px;
+        }
+        .progress-step-active {
+            box-shadow: 0 0 12px rgba(172, 199, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<header class="w-full top-0 sticky flex justify-between items-center px-margin-mobile md:px-margin-desktop h-14 w-full bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant z-[100]">
+<div class="flex items-center gap-3">
+<span class="font-headline-md text-headline-md tracking-tighter text-primary dark:text-primary">AXON.CORE</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-6 px-4">
+<span class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant uppercase tracking-widest">Onboarding Protocol 08.2</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center hover:bg-surface-container-high transition-colors active:scale-95 duration-100 cursor-pointer">
+<span class="material-symbols-outlined text-primary text-[18px]">settings</span>
+</div>
+</div>
+</header>
+<main class="min-h-screen pb-24 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="pt-12 pb-8 grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-8">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 rounded-full bg-secondary clinical-flicker"></span>
+<span class="font-mono-data text-mono-data text-secondary uppercase tracking-widest">Calibration Phase: Identity</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface uppercase mb-4 tracking-tight">Define Your <span class="text-primary italic">Edge</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Select your current proficiency baseline. This technical assessment will calibrate your personalized learning vector across our high-performance architecture.
+                </p>
+</div>
+<div class="md:col-span-4 flex flex-col justify-end items-end">
+<div class="w-full md:w-48 bg-surface-container-low border border-outline-variant p-4 rounded">
+<div class="flex justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant">STEP 02/04</span>
+<span class="font-label-md text-label-md text-primary">45%</span>
+</div>
+<div class="w-full h-1 bg-surface-variant overflow-hidden">
+<div class="h-full bg-primary progress-step-active" style="width: 45%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+<div class="md:col-span-7 flex flex-col gap-4">
+<button class="group w-full text-left bg-surface-container text-on-surface p-6 rounded-lg border border-outline-variant hover:border-primary transition-all duration-300 relative overflow-hidden active:scale-[0.99]">
+<div class="flex justify-between items-start relative z-10">
+<div>
+<span class="font-mono-data text-mono-data text-outline mb-1 block">LEVEL: 01</span>
+<h3 class="font-headline-sm text-headline-sm mb-2 group-hover:text-primary transition-colors">Fundamentals</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Master the core logic gates, syntax architecture, and foundational protocols required for system operation.</p>
+</div>
+<div class="w-12 h-12 bg-surface-container-lowest border border-outline-variant flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">layers</span>
+</div>
+</div>
+<div class="mt-6 flex gap-4 font-mono-data text-label-md text-outline">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 bg-outline rounded-full"></span> CORE-01</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 bg-outline rounded-full"></span> SYNTAX</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 bg-outline rounded-full"></span> LOGIC</span>
+</div>
+</button>
+<button class="group w-full text-left bg-surface-container-high text-on-surface p-6 rounded-lg border border-primary transition-all duration-300 relative overflow-hidden ring-1 ring-primary/20 active:scale-[0.99]">
+<div class="absolute top-0 right-0 p-3">
+<span class="material-symbols-outlined text-primary fill-current" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex justify-between items-start relative z-10">
+<div>
+<span class="font-mono-data text-mono-data text-secondary-container mb-1 block">LEVEL: 02</span>
+<h3 class="font-headline-sm text-headline-sm mb-2 text-primary">Advanced Edge</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Optimize high-frequency data streams, implement multi-threaded algorithms, and manage enterprise-grade infrastructure.</p>
+</div>
+<div class="w-12 h-12 bg-primary-container/20 border border-primary/50 flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-primary">bolt</span>
+</div>
+</div>
+<div class="mt-6 flex gap-4 font-mono-data text-label-md text-primary">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> OPTIMIZE</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> THREADS</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 bg-primary rounded-full"></span> SCALING</span>
+</div>
+<div class="absolute bottom-0 right-0 w-32 h-32 opacity-10 pointer-events-none">
+<svg class="w-full h-full fill-primary" viewbox="0 0 100 100">
+<circle cx="100" cy="100" fill="none" r="80" stroke="currentColor" stroke-width="0.5"></circle>
+<circle cx="100" cy="100" fill="none" r="60" stroke="currentColor" stroke-width="0.5"></circle>
+<circle cx="100" cy="100" fill="none" r="40" stroke="currentColor" stroke-width="0.5"></circle>
+</svg>
+</div>
+</button>
+</div>
+<div class="md:col-span-5">
+<div class="bg-surface-container-low border border-outline-variant rounded-lg overflow-hidden flex flex-col h-full">
+<div class="p-3 border-b border-outline-variant flex justify-between items-center bg-surface-container">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error clinical-flicker"></span>
+<span class="font-mono-data text-label-md text-on-surface uppercase">Live Skill Probe</span>
+</div>
+<span class="font-mono-data text-label-md text-outline">REC 00:42.12</span>
+</div>
+<div class="relative aspect-video w-full bg-background scanline flex items-center justify-center group cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center opacity-40 grayscale" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB2ZOWfveevOuzU4WujTHJskgLyIbj5AflhFe_3dXRr-NIDK8isH0bwAO1npUviM3oLcdXpFm_674-Tid3vsoq-KdUuYYasBNYs-7zrCvZ8UaWtXg5ZhyRWa0Wu4PlXtCBuxn5irN3m3cLbod3kQgrUcGTDujkacOxUKoRwyurZa_tM3nJLxN60MvIVKk5o7kmvi1IN_RckSt8naygXgyHdw2CwhK75y7N_oP6c503V39JhuXIE-C1P_A')"></div>
+<div class="absolute inset-0 p-4 flex flex-col justify-between pointer-events-none">
+<div class="flex justify-between">
+<div class="w-16 h-1 bg-primary/20 rounded"></div>
+<div class="font-mono-data text-[10px] text-primary/60">ANALYZING_HEURISTICS...</div>
+</div>
+<div class="flex justify-between items-end">
+<div class="font-mono-data text-[10px] text-primary/60">LATENCY: 12ms</div>
+<div class="w-12 h-12 border-b border-r border-primary/40"></div>
+</div>
+</div>
+<div class="relative z-20 w-16 h-16 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-lg group-hover:scale-110 transition-transform duration-200">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div class="absolute bottom-4 left-4 right-4 h-1 bg-surface-variant overflow-hidden rounded-full">
+<div class="h-full bg-primary w-1/3"></div>
+</div>
+</div>
+<div class="p-6 flex flex-col gap-4">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Skill Check Protocol</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Watch the briefing above. Identify the synchronization error in the displayed code block to confirm your <span class="text-secondary-container">Advanced Edge</span> status.
+                        </p>
+<div class="flex gap-2">
+<button class="flex-1 py-2 px-4 border border-outline-variant text-on-surface font-label-md rounded hover:bg-surface-container-high transition-colors">SKIP PROBE</button>
+<button class="flex-1 py-2 px-4 bg-primary text-on-primary font-label-md rounded hover:opacity-90 transition-opacity uppercase tracking-wider">Start Analysis</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-4 order-2 md:order-1">
+<button class="text-on-surface-variant font-label-md hover:text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span> BACK
+                </button>
+</div>
+<div class="flex items-center gap-8 order-1 md:order-2">
+<div class="hidden md:flex flex-col items-end">
+<span class="font-mono-data text-label-md text-outline uppercase">Next Destination</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Performance Tuning</span>
+</div>
+<button class="w-full md:w-auto bg-primary text-on-primary px-12 py-4 font-headline-sm uppercase tracking-widest hover:opacity-90 active:scale-95 transition-all shadow-xl shadow-primary/10">
+                    CONTINUE PROTOCOL
+                </button>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center py-2 bg-surface-container-low border-t border-outline-variant md:hidden z-50">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-60 hover:text-secondary-fixed-dim transition-all">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary-container dark:text-secondary-container hover:text-secondary-fixed-dim transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+<span class="font-label-md text-label-md">Skills</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-60 hover:text-secondary-fixed-dim transition-all">
+<span class="material-symbols-outlined">metro</span>
+<span class="font-label-md text-label-md">Practice</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-60 hover:text-secondary-fixed-dim transition-all">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<div class="fixed inset-0 pointer-events-none opacity-[0.03] z-[9999] scanline"></div>
+<script>
+        document.querySelectorAll('button.group').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if(this.classList.contains('md:col-span-7')) return;
+                document.querySelectorAll('button.group').forEach(b => {
+                    b.classList.remove('border-primary', 'ring-1', 'ring-primary/20');
+                    b.classList.add('border-outline-variant');
+                    const check = b.querySelector('.material-symbols-outlined.fill-current');
+                    if(check) check.parentElement.classList.add('hidden');
+                });
+                this.classList.add('border-primary', 'ring-1', 'ring-primary/20');
+                this.classList.remove('border-outline-variant');
+                const check = this.querySelector('.material-symbols-outlined.fill-current');
+                if(check) check.parentElement.classList.remove('hidden');
+            });
+        });
+    </script>
+</body></html>
